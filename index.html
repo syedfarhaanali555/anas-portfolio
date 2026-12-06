@@ -1,0 +1,814 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Shaik Anas Umair, Information Technology graduate specializing in AWS, Cloud Computing and DevOps.">
+  <title>Shaik Anas Umair | Portfolio</title>
+
+  <style>
+    :root {
+      --bg: #080f1f;
+      --surface: #111d32;
+      --surface2: #182740;
+      --text: #f1f5f9;
+      --muted: #a6b5cb;
+      --accent: #38bdf8;
+      --border: #293950;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: auto;
+      padding: 0 24px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 15, 31, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      min-height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 23px;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(
+          ellipse at 80% 20%,
+          #12395b 0%,
+          transparent 55%
+        );
+    }
+
+    .hero-content {
+      padding: 100px 0;
+      max-width: 780px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 15px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.12;
+      margin: 18px 0;
+      letter-spacing: -2px;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .hero h2 {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 400;
+      color: #c5d4e8;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      max-width: 670px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 32px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 14px;
+      transition: transform 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #061322;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+
+    section {
+      padding: 85px 0;
+    }
+
+    .section-title {
+      font-size: clamp(27px, 4vw, 36px);
+      margin-bottom: 14px;
+    }
+
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 65px;
+      height: 4px;
+      background: var(--accent);
+      margin-top: 12px;
+      border-radius: 5px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 750px;
+      margin-bottom: 35px;
+    }
+
+    .about-text {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 850px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+
+    .card h3 {
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    .card ul {
+      margin: 18px 0 0 20px;
+      color: var(--muted);
+    }
+
+    .card li {
+      margin-bottom: 10px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .tag {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: #bceaff;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    .project-label {
+      color: var(--accent);
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+
+    .education-item {
+      border-left: 3px solid var(--accent);
+      padding: 5px 0 5px 22px;
+      margin-bottom: 30px;
+    }
+
+    .education-item h3 {
+      font-size: 20px;
+    }
+
+    .education-item .year {
+      color: var(--accent);
+      font-size: 14px;
+      margin: 7px 0;
+    }
+
+    .education-item p {
+      color: var(--muted);
+    }
+
+    .contact-box {
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 55px 25px;
+    }
+
+    .contact-box h2 {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin-bottom: 25px;
+    }
+
+    .contact-details {
+      margin-top: 25px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 30px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .contact-details a:hover {
+      color: var(--accent);
+    }
+
+    footer {
+      padding: 30px 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        padding: 18px 0;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: 12px 18px;
+      }
+
+      .hero {
+        min-height: 65vh;
+      }
+
+      .hero-content {
+        padding: 70px 0;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      .card {
+        padding: 23px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .card,
+      .btn {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header>
+    <nav class="container">
+      <a href="#home" class="logo">ANAS.</a>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#training">Training</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">
+            Welcome to my portfolio
+          </div>
+
+          <h1>
+            Hi, I'm <span>Shaik Anas Umair.</span>
+          </h1>
+
+          <h2>
+            IT Graduate | AWS & Cloud Computing | DevOps
+          </h2>
+
+          <p>
+            I'm an Information Technology graduate passionate
+            about cloud infrastructure, automation, Linux,
+            and DevOps technologies. I enjoy developing,
+            containerizing, and deploying web applications
+            using modern cloud tools.
+          </p>
+
+          <div class="buttons">
+            <a href="#projects" class="btn btn-primary">
+              View My Projects
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+              Contact Me
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+
+        <p class="about-text">
+          I am Shaik Anas Umair, a Bachelor of Engineering
+          graduate in Information Technology from Deccan
+          College of Engineering & Technology, affiliated
+          with Osmania University, Hyderabad.
+
+          <br><br>
+
+          My technical interests include Amazon Web Services
+          (AWS), Cloud Computing, DevOps, Linux administration,
+          Docker, CI/CD automation, and backend application
+          deployment.
+
+          <br><br>
+
+          Through hands-on technical training and academic
+          projects, I have gained practical experience
+          working with cloud services, containerized
+          applications, database integration, and
+          deployment infrastructure.
+
+          <br><br>
+
+          I aim to continue developing my technical expertise
+          and contribute to building scalable, reliable,
+          and secure cloud solutions.
+        </p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">Technical Skills</h2>
+
+        <p class="section-intro">
+          Technologies and tools I have worked with
+          during my education, projects, and training.
+        </p>
+
+        <div class="grid">
+
+          <div class="card">
+            <h3>Cloud Computing</h3>
+            <p>
+              Amazon Web Services and cloud infrastructure.
+            </p>
+            <div class="tag-list">
+              <span class="tag">AWS EC2</span>
+              <span class="tag">AWS S3</span>
+              <span class="tag">IAM</span>
+              <span class="tag">VPC</span>
+              <span class="tag">RDS</span>
+              <span class="tag">CloudWatch</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>DevOps & Automation</h3>
+            <p>
+              Containerization, version control,
+              and continuous integration workflows.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Docker</span>
+              <span class="tag">Docker Compose</span>
+              <span class="tag">Jenkins</span>
+              <span class="tag">CI/CD</span>
+              <span class="tag">Git</span>
+              <span class="tag">GitHub</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Programming & Databases</h3>
+            <p>
+              Backend development, databases,
+              and web technologies.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">Django</span>
+              <span class="tag">SQL</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">HTML</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Systems & Deployment</h3>
+            <p>
+              Linux-based environments and
+              application deployment.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Linux</span>
+              <span class="tag">Nginx</span>
+              <span class="tag">AWS Networking</span>
+              <span class="tag">Troubleshooting</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">Featured Projects</h2>
+
+        <p class="section-intro">
+          A selection of projects showcasing my
+          technical knowledge and practical experience.
+        </p>
+
+        <div class="grid">
+
+          <!-- PROJECT ONE -->
+          <article class="card">
+            <div class="project-label">
+              Final Year Project
+            </div>
+
+            <h3>EV Sentiment Analysis Platform</h3>
+
+            <p>
+              A web-based sentiment analysis platform
+              designed to understand public opinions
+              about Electric Vehicles.
+            </p>
+
+            <ul>
+              <li>
+                Developed a platform to analyze public
+                sentiment towards Electric Vehicles
+                using online sources such as social
+                media and product reviews.
+              </li>
+
+              <li>
+                Applied Natural Language Processing
+                techniques to classify sentiment
+                into positive, negative, and
+                neutral categories.
+              </li>
+
+              <li>
+                Implemented an interactive dashboard
+                to visualize sentiment distribution,
+                popular topics, and public opinion.
+              </li>
+            </ul>
+
+            <div class="tag-list">
+              <span class="tag">NLP</span>
+              <span class="tag">Sentiment Analysis</span>
+              <span class="tag">Data Visualization</span>
+              <span class="tag">Web Application</span>
+            </div>
+          </article>
+
+          <!-- PROJECT TWO -->
+          <article class="card">
+            <div class="project-label">
+              Cloud & DevOps Project
+            </div>
+
+            <h3>
+              Django Notes Application |
+              AWS EC2 Deployment
+            </h3>
+
+            <p>
+              A containerized web-based notes
+              management application deployed
+              on AWS cloud infrastructure.
+            </p>
+
+            <ul>
+              <li>
+                Developed a Notes Management
+                Application using Python
+                and Django.
+              </li>
+
+              <li>
+                Integrated MySQL for database
+                management and backend functionality.
+              </li>
+
+              <li>
+                Containerized the application
+                using Docker.
+              </li>
+
+              <li>
+                Configured Nginx as a reverse
+                proxy to handle HTTP requests.
+              </li>
+
+              <li>
+                Deployed the application on
+                an AWS EC2 Linux instance.
+              </li>
+
+              <li>
+                Configured AWS security groups
+                and networking for external access.
+              </li>
+
+              <li>
+                Troubleshot deployment and
+                application accessibility issues.
+              </li>
+            </ul>
+
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">Django</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Nginx</span>
+              <span class="tag">AWS EC2</span>
+              <span class="tag">Linux</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAINING -->
+    <section id="training">
+      <div class="container">
+        <h2 class="section-title">
+          Technical Training
+        </h2>
+
+        <div class="card">
+          <div class="project-label">
+            Professional Training
+          </div>
+
+          <h3>AWS & DevOps</h3>
+
+          <p>
+            Completed comprehensive AWS and DevOps
+            training with practical hands-on experience.
+          </p>
+
+          <ul>
+            <li>
+              Worked with AWS EC2, S3, IAM,
+              VPC, RDS, and CloudWatch.
+            </li>
+
+            <li>
+              Practiced Git, GitHub, Docker,
+              Docker Compose, and Jenkins.
+            </li>
+
+            <li>
+              Built and deployed containerized
+              applications.
+            </li>
+
+            <li>
+              Gained experience with CI/CD
+              pipelines and automation.
+            </li>
+
+            <li>
+              Worked with Linux environments
+              and cloud application deployment.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="container">
+        <h2 class="section-title">Education</h2>
+
+        <div class="education-item">
+          <h3>
+            Bachelor of Engineering -
+            Information Technology
+          </h3>
+
+          <div class="year">2022 - 2026</div>
+
+          <p>
+            Deccan College of Engineering & Technology
+            <br>
+            Affiliated to Osmania University
+            <br>
+            Hyderabad, Telangana, India
+          </p>
+        </div>
+
+        <div class="education-item">
+          <h3>Intermediate</h3>
+
+          <div class="year">2020 - 2022</div>
+
+          <p>
+            Deeksha Junior College
+            <br>
+            Nirmal, Telangana, India
+          </p>
+        </div>
+
+        <div class="education-item">
+          <h3>Secondary School (Class X)</h3>
+
+          <div class="year">2019 - 2020</div>
+
+          <p>
+            St. Thomas High School
+            <br>
+            Nirmal, Telangana, India
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+
+        <div class="contact-box">
+          <h2>Let's Connect</h2>
+
+          <p>
+            Interested in discussing cloud computing,
+            DevOps, technology, or opportunities?
+            Feel free to get in touch.
+          </p>
+
+          <a
+            href="mailto:anasumairshaik@gmail.com"
+            class="btn btn-primary"
+          >
+            Send Me an Email
+          </a>
+
+          <div class="contact-details">
+            <a href="mailto:anasumairshaik@gmail.com">
+              anasumairshaik@gmail.com
+            </a>
+
+            <a href="tel:+916304405528">
+              +91 6304405528
+            </a>
+
+            <span>
+              Hyderabad, Telangana, India
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      &copy; <span id="year"></span>
+      Shaik Anas Umair. All rights reserved.
+    </p>
+
+    <p>
+      Built with HTML, CSS & JavaScript.
+    </p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
